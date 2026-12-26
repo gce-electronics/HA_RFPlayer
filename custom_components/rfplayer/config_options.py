@@ -71,7 +71,7 @@ class RfPlayerDeviceInfo:
         )
 
 
-DEFAULT_DEVICES = {"JAMMING_0": RfPlayerDeviceInfo(protocol="JAMMING", address="0", profile_name="Jamming Detector")}
+DEFAULT_DEVICES = {"JAMMING-0": RfPlayerDeviceInfo(protocol="JAMMING", address="0", profile_name="Jamming Detector")}
 
 
 @dataclass(frozen=True)

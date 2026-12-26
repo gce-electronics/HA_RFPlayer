@@ -1,6 +1,7 @@
 """Tests for RfPlayer config options persistence."""
 
-from custom_components.rfplayer.config_options import RfPlayerDeviceInfo, RfPlayerOptions
+from custom_components.rfplayer.config_options import DEFAULT_DEVICES, RfPlayerDeviceInfo, RfPlayerOptions
+from custom_components.rfplayer.rfplayerlib.device import RfDeviceId
 
 
 def test_device_info_from_json_ignores_unknown_keys() -> None:
@@ -39,3 +40,11 @@ def test_options_from_json_with_legacy_device_entry() -> None:
     )
 
     assert options.devices["x10_1"] == RfPlayerDeviceInfo(protocol="X10", address="1", profile_name="X10 On/Off")
+
+
+def test_default_jamming_device_key_matches_id_string() -> None:
+    """Default jamming device key must match the id string built from incoming jamming events."""
+    jamming_id_string = RfDeviceId("JAMMING", "0").id_string
+
+    assert jamming_id_string in DEFAULT_DEVICES
+    assert RfPlayerOptions(device="/dev/ttyUSB0").has_device(jamming_id_string)
